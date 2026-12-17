@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel do Barbeiro | AX Barbearia</title>
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+  <section class="login" id="login">
+    <form class="login-card" id="loginForm">
+      <img src="assets/images/logo.png" alt="" width="72" height="72">
+      <h1>Painel do Barbeiro</h1>
+      <label class="field"><span>Usuário</span><input id="user" autocomplete="username" required></label>
+      <label class="field"><span>Senha</span><input type="password" id="pass" autocomplete="current-password" required></label>
+      <p class="form-error" id="loginError" role="alert"></p>
+      <button class="pill pill-solid pill-block">Entrar</button>
+      <a href="index.html" class="back">Voltar ao site</a>
+    </form>
+  </section>
+
+  <div id="panel" hidden>
+    <header class="admin-top">
+      <div class="container">
+        <strong class="logo-brand">AX · Painel</strong>
+        <div>
+          <a href="index.html" class="pill pill-ghost pill-sm" target="_blank" rel="noopener">Ver site</a>
+          <button type="button" class="pill pill-ghost pill-sm" id="btnLogout">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <p class="notice">Os dados deste painel ficam <b>somente neste navegador</b>. Pedidos feitos em outros aparelhos chegam pelo WhatsApp: registre-os em "Novo agendamento".</p>
+      <div class="metrics" id="metrics"></div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="agenda" aria-selected="true">Agenda</button>
+        <button type="button" role="tab" data-tab="subs" aria-selected="false">Assinantes</button>
+        <button type="button" role="tab" data-tab="catalog" aria-selected="false">Preços e serviços</button>
+        <button type="button" role="tab" data-tab="pass" aria-selected="false">Senha</button>
+      </nav>
+
+      <section class="tab-panel" id="tab-agenda">
+        <div class="toolbar">
+          <input type="date" id="adminDate" aria-label="Data">
+          <button type="button" class="pill pill-ghost pill-sm" id="btnToday">Hoje</button>
+          <span id="slotCount"></span>
+        </div>
+        <div class="slot-grid" id="slotGrid"></div>
+
+        <details class="box">
+          <summary>+ Novo agendamento</summary>
+          <form class="form-grid" id="manualForm">
+            <label class="field"><span>Cliente</span><input id="manualName" required></label>
+            <label class="field"><span>WhatsApp</span><input id="manualPhone" type="tel"></label>
+            <label class="field"><span>Serviço</span><select id="manualItem" required></select></label>
+            <label class="field"><span>Barbeiro</span><select id="manualBarber" required></select></label>
+            <label class="field"><span>Data</span><input type="date" id="manualDate" required></label>
+            <label class="field"><span>Horário</span><select id="manualTime" required></select></label>
+            <button class="pill pill-solid">Registrar</button>
+          </form>
+        </details>
+
+        <div class="toolbar">
+          <h2>Agendamentos</h2>
+          <select id="filter" aria-label="Filtro">
+            <option value="upcoming">Próximos</option>
+            <option value="date">Data selecionada</option>
+            <option value="all">Todos</option>
+            <option value="cancelled">Cancelados</option>
+          </select>
+        </div>
+        <div id="appointments"></div>
+      </section>
+
+      <section class="tab-panel" id="tab-subs" hidden>
+        <form class="form-grid box" id="subForm">
+          <label class="field"><span>Nome</span><input id="subName" required></label>
+          <label class="field"><span>WhatsApp</span><input id="subPhone" type="tel"></label>
+          <label class="field"><span>Plano</span><select id="subPlan" required></select></label>
+          <button class="pill pill-solid">Adicionar assinante</button>
+        </form>
+        <div id="subscribers"></div>
+      </section>
+
+      <section class="tab-panel" id="tab-catalog" hidden>
+        <div class="box export">
+          <p>As alterações aparecem na hora neste navegador. <b>Para os clientes verem</b>, exporte o catálogo, substitua <code>assets/js/data/catalog.js</code> e publique o site.</p>
+          <button type="button" class="pill pill-solid pill-sm" id="btnExport">Exportar catálogo</button>
+        </div>
+        <div class="toolbar"><h2>Serviços</h2><button type="button" class="pill pill-ghost pill-sm" data-add="services">+ Serviço</button></div>
+        <div id="list-services"></div>
+        <div class="toolbar"><h2>Combos</h2><button type="button" class="pill pill-ghost pill-sm" data-add="combos">+ Combo</button></div>
+        <div id="list-combos"></div>
+        <div class="toolbar"><h2>Planos mensais</h2><button type="button" class="pill pill-ghost pill-sm" data-add="plans">+ Plano</button></div>
+        <div id="list-plans"></div>
+        <div class="toolbar"><h2>Barbeiros</h2><button type="button" class="pill pill-ghost pill-sm" data-add="barbers">+ Barbeiro</button></div>
+        <div id="list-barbers"></div>
+      </section>
+
+      <section class="tab-panel" id="tab-pass" hidden>
+        <form class="form-grid box" id="passForm">
+          <label class="field"><span>Usuário</span><input id="pUser" autocomplete="username" required></label>
+          <label class="field"><span>Senha atual</span><input type="password" id="oldPass" autocomplete="current-password" required></label>
+          <label class="field"><span>Nova senha</span><input type="password" id="newPass" autocomplete="new-password" required></label>
+          <button class="pill pill-solid">Trocar senha</button>
+        </form>
+        <p class="hash" id="hashOut"></p>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="assets/js/data/catalog.js"></script>
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/schedule.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/admin/auth.js"></script>
+  <script src="assets/js/admin/agenda.js"></script>
+  <script src="assets/js/admin/manage.js"></script>
+  <script src="assets/js/admin/main.js"></script>
+</body>
+</html>
